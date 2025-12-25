@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Message for You</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --bg-dark: #0a0a0c;
+            --accent-pink: #ff2d75;
+            --accent-blue: #a5f3fc;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        .serif { font-family: 'Playfair Display', serif; }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Animated Background Gradient */
+        .bg-glow {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(157, 78, 221, 0.15) 0%, rgba(255, 45, 117, 0.05) 50%, transparent 100%);
+            z-index: -1;
+            filter: blur(80px);
+            animation: pulse 10s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+            100% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.8; }
+        }
+
+        /* Floating Elements Container */
+        .particle-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            bottom: -50px;
+            opacity: 0;
+            animation: floatUp linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.5; }
+            90% { opacity: 0.5; }
+            100% {
+                transform: translateY(-110vh) translateX(20px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .heart-btn {
+            position: relative;
+            z-index: 20;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+    <div class="particle-container" id="particleContainer"></div>
+
+    <section class="min-h-screen flex flex-col items-center justify-center p-6 text-center">
+        <div class="reveal">
+            <i data-lucide="sparkles" class="mx-auto mb-6 text-pink-500 w-8 h-8"></i>
+            <h1 class="serif text-5xl md:text-7xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-pink-500 to-purple-400">
+                Hey there.
+            </h1>
+            <p class="text-gray-400 text-lg md:text-xl max-w-md mx-auto leading-relaxed">
+                I've been carrying some thoughts in my heart for a while now. I wanted to share them with you in a space as special as you are.
+            </p>
+        </div>
+        <div class="mt-12 animate-bounce">
+            <i data-lucide="chevron-down" class="text-gray-600"></i>
+        </div>
+    </section>
+
+    <section class="max-w-4xl mx-auto px-6 py-24 space-y-32">
+        <div class="reveal glass p-8 md:p-12 flex flex-col md:flex-row items-center gap-8">
+            <div class="flex-1">
+                <span class="text-pink-500 font-semibold tracking-widest uppercase text-xs">The Little Things</span>
+                <h2 class="serif text-3xl mt-2 mb-4">It started quietly...</h2>
+                <p class="text-gray-400 leading-relaxed">
+                    It wasn't just one moment, but a collection of them. The way you laugh at your own jokes, the way you focus when you're working, and the kindness you show to everyone around you.
+                </p>
+            </div>
+        </div>
+
+        <div class="reveal glass p-8 md:p-12 flex flex-col md:flex-row-reverse items-center gap-8">
+            <div class="flex-1">
+                <span class="text-purple-500 font-semibold tracking-widest uppercase text-xs">The Feeling</span>
+                <h2 class="serif text-3xl mt-2 mb-4">You make the world brighter.</h2>
+                <p class="text-gray-400 leading-relaxed">
+                    Being around you feels like coming home. You have this incredible ability to make even the most ordinary days feel like something I want to remember forever.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="min-h-screen flex items-center justify-center p-6">
+        <div class="reveal glass max-w-2xl w-full p-12 text-center border-pink-500/20 shadow-2xl">
+            <i data-lucide="heart" class="mx-auto mb-6 text-pink-500 fill-pink-500 w-12 h-12"></i>
+            <h2 class="serif text-4xl font-bold mb-6">The truth is...</h2>
+            <p class="text-xl text-gray-300 mb-8 leading-relaxed">
+                I've fallen for you. More than I ever expected to. I wanted you to know—not because I need an answer right now, but because feelings this real shouldn't stay silent.
+            </p>
+            
+            <button onclick="showResponse()" class="heart-btn bg-gradient-to-r from-pink-600 to-purple-600 text-white px-10 py-4 rounded-full font-bold transition-all duration-300">
+                Click if you feel the same
+            </button>
+            
+            <p id="response-msg" class="mt-6 text-pink-400 opacity-0 transition-opacity duration-500 italic">
+                You just made my entire year. ❤️
+            </p>
+        </div>
+    </section>
+
+    <footer class="py-12 text-center text-gray-600 text-sm">
+        <p>Created with love, just for you.</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        function createParticle(type) {
+            const container = document.getElementById('particleContainer');
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            
+            if (type === 'heart') {
+                particle.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="#ff2d75"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+            } else {
+                particle.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="#a5f3fc"><path d="M20 12h-3l2.27-2.27a1 1 0 1 0-1.41-1.42L15.59 10.6l-1.31-1.3a4 4 0 0 0-1.4-6.32l-1.12-2.12a1 1 0 0 0-1.76 0l-1.12 2.12a4 4 0 0 0-1.4 6.32l-1.3 1.3-2.28-2.29a1 1 0 0 0-1.41 1.42L5 12H2a1 1 0 0 0 0 2h3l-2.27 2.27a1 1 0 1 0 1.41 1.42l2.27-2.28 1.3 1.3a4 4 0 0 0 1.4 6.32l1.12 2.12a1 1 0 0 0 1.76 0l1.12-2.12a4 4 0 0 0 1.4-6.32l1.3-1.3 2.28 2.28a1 1 0 1 0 1.41-1.42L19 14h3a1 1 0 0 0 0-2z"/></svg>`;
+            }
+
+            const size = Math.random() * 15 + 10;
+            const left = Math.random() * 100;
+            const duration = Math.random() * 6 + 6;
+            
+            particle.style.left = `${left}%`;
+            particle.style.width = `${size}px`;
+            particle.style.animationDuration = `${duration}s`;
+            
+            container.appendChild(particle);
+            setTimeout(() => particle.remove(), duration * 1000);
+        }
+
+        // Mix of hearts and snowflakes
+        setInterval(() => {
+            createParticle(Math.random() > 0.5 ? 'heart' : 'snowflake');
+        }, 600);
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        function showResponse() {
+            document.getElementById('response-msg').style.opacity = '1';
+            const btn = document.querySelector('.heart-btn');
+            btn.innerHTML = "My heart is yours.";
+            btn.style.background = "#ff2d75";
+            for(let i=0; i<20; i++) setTimeout(() => createParticle('heart'), i * 100);
+        }
+    </script>
+</body>
+</html>
